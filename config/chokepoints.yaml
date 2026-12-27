@@ -1,0 +1,114 @@
+# The eight MVP chokepoints.
+#
+# Geometry: `reference_point` is the lat/lon PortWatch itself publishes for the chokepoint
+#   (layer PortWatch_chokepoints_database, read 2026-12-20). It is a single point standing in for a
+#   long waterway, so every entry is marked `validation_status: reference_point_only`.
+#   No polygon has been drawn or validated. Replace it with a reviewed polygon when you have one.
+# Radius: `monitoring_radius_km` is a provisional judgement, with its reason in `radius_rationale`.
+# weather_profile: strait | open_ocean | canal. Canals have no meaningful wave field, so only wind,
+#   gusts, rain and visibility are scored there.
+geometry_source: https://services9.arcgis.com/weJ1QsnbMYJlCHdG/arcgis/rest/services/PortWatch_chokepoints_database/FeatureServer/0
+geometry_read_on: "2026-12-20"
+
+chokepoints:
+  - portname: Suez Canal
+    portid: chokepoint1
+    route: Europe-Asia route
+    reference_point: {lat: 30.59334599, lon: 32.43688221}
+    validation_status: reference_point_only
+    monitoring_radius_km: 300
+    radius_rationale: Covers the canal, Port Said and the Gulf of Suez approaches.
+    weather_profile: canal
+    countries: [{name: Egypt, iso3: EGY}]
+    search_terms: ["Suez Canal"]
+    title_terms: [suez]
+    official_sources:
+      - {name: Suez Canal Authority, url: "https://www.suezcanal.gov.eg/"}
+  - portname: Bab el-Mandeb Strait
+    portid: chokepoint4
+    route: Red Sea / Suez approach
+    reference_point: {lat: 12.78859715, lon: 43.34954476}
+    validation_status: reference_point_only
+    monitoring_radius_km: 500
+    radius_rationale: Matches the 500 km ACLED radius in the project README; southern Red Sea and western Gulf of Aden.
+    weather_profile: strait
+    countries: [{name: Yemen, iso3: YEM}, {name: Djibouti, iso3: DJI}, {name: Eritrea, iso3: ERI}]
+    search_terms: ["Bab el-Mandeb", "Red Sea shipping", "Gulf of Aden"]
+    title_terms: [mandeb, mandab, red sea, gulf of aden, houthi]
+    official_sources:
+      - {name: UKMTO, url: "https://www.ukmto.org/"}
+  - portname: Strait of Hormuz
+    portid: chokepoint6
+    route: Persian Gulf entrance; major energy route
+    reference_point: {lat: 26.29685349, lon: 56.85984844}
+    validation_status: reference_point_only
+    monitoring_radius_km: 400
+    radius_rationale: Covers the strait, the Gulf of Oman approach and the eastern Persian Gulf.
+    weather_profile: strait
+    countries: [{name: Iran, iso3: IRN}, {name: Oman, iso3: OMN}, {name: United Arab Emirates, iso3: ARE}]
+    search_terms: ["Strait of Hormuz", "Gulf of Oman shipping"]
+    title_terms: [hormuz, gulf of oman, persian gulf]
+    official_sources:
+      - {name: UKMTO, url: "https://www.ukmto.org/"}
+  - portname: Panama Canal
+    portid: chokepoint2
+    route: Atlantic-Pacific connection
+    reference_point: {lat: 9.120512367, lon: -79.76723825}
+    validation_status: reference_point_only
+    monitoring_radius_km: 300
+    radius_rationale: Covers both entrances and the Gatun Lake watershed.
+    weather_profile: canal
+    countries: [{name: Panama, iso3: PAN}]
+    search_terms: ["Panama Canal"]
+    title_terms: [panama canal, gatun]
+    official_sources:
+      - {name: Panama Canal Authority - Advisories to Shipping, url: "https://pancanal.com/en/advisories-to-shipping/"}
+  - portname: Malacca Strait
+    portid: chokepoint5
+    route: Indian Ocean-East Asia corridor
+    reference_point: {lat: 1.516954817, lon: 102.6651061}
+    validation_status: reference_point_only
+    monitoring_radius_km: 500
+    radius_rationale: The strait is about 900 km long; one point needs a wide radius to reach both ends.
+    weather_profile: strait
+    countries: [{name: Malaysia, iso3: MYS}, {name: Indonesia, iso3: IDN}, {name: Singapore, iso3: SGP}]
+    search_terms: ["Malacca Strait", "Strait of Malacca", "Singapore Strait"]
+    title_terms: [malacca, singapore strait]
+    official_sources:
+      - {name: Information Fusion Centre Singapore, url: "https://www.ifc.org.sg/"}
+  - portname: Taiwan Strait
+    portid: chokepoint11
+    route: East Asian shipping corridor
+    reference_point: {lat: 24.72350972, lon: 119.8313644}
+    validation_status: reference_point_only
+    monitoring_radius_km: 500
+    radius_rationale: Wide enough for typhoon approach tracks and exercise zones around Taiwan.
+    weather_profile: strait
+    countries: [{name: China, iso3: CHN}]
+    search_terms: ["Taiwan Strait"]
+    title_terms: [taiwan strait, taiwan]
+    official_sources: []
+  - portname: Gibraltar Strait
+    portid: chokepoint8
+    route: Mediterranean-Atlantic gateway
+    reference_point: {lat: 35.94227416, lon: -5.754895722}
+    validation_status: reference_point_only
+    monitoring_radius_km: 300
+    radius_rationale: Covers the strait, the Alboran Sea approach and Algeciras / Tanger Med.
+    weather_profile: strait
+    countries: [{name: Spain, iso3: ESP}, {name: Morocco, iso3: MAR}]
+    search_terms: ["Strait of Gibraltar", "Algeciras port", "Tanger Med"]
+    title_terms: [gibraltar, algeciras, tanger]
+    official_sources: []
+  - portname: Cape of Good Hope
+    portid: chokepoint7
+    route: Southern African alternative / rerouting corridor
+    reference_point: {lat: -34.92728556, lon: 20.88273666}
+    validation_status: reference_point_only
+    monitoring_radius_km: 600
+    radius_rationale: Open-ocean passage; vessels pass well offshore.
+    weather_profile: open_ocean
+    countries: [{name: South Africa, iso3: ZAF}]
+    search_terms: ["Cape of Good Hope", "Cape Town port", "Durban port"]
+    title_terms: [cape of good hope, cape town, durban]
+    official_sources: []

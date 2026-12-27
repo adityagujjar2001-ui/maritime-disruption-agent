@@ -1,0 +1,42 @@
+{
+  "index_causal_threshold": {
+    "events": 10,
+    "chance_a_normal_week_has_an_alert": 0.089,
+    "warned_before_onset_data_time": 1,
+    "warned_before_onset_visible": 1,
+    "flagged_within_7_days_after_onset": 3,
+    "false_alert_day_rate": 0.0407,
+    "false_alert_episodes_per_port_month": 0.207,
+    "normal_port_days": 15282
+  },
+  "index_moderate_or_above": {
+    "events": 10,
+    "chance_a_normal_week_has_an_alert": 0.007,
+    "warned_before_onset_data_time": 0,
+    "warned_before_onset_visible": 0,
+    "flagged_within_7_days_after_onset": 3,
+    "false_alert_day_rate": 0.0043,
+    "false_alert_episodes_per_port_month": 0.015,
+    "normal_port_days": 15282
+  },
+  "index_high_or_above": {
+    "events": 10,
+    "chance_a_normal_week_has_an_alert": 0.0,
+    "warned_before_onset_data_time": 0,
+    "warned_before_onset_visible": 0,
+    "flagged_within_7_days_after_onset": 0,
+    "false_alert_day_rate": 0.0002,
+    "false_alert_episodes_per_port_month": 0.002,
+    "normal_port_days": 15282
+  },
+  "notebook_system_warning": {
+    "events": 10,
+    "chance_a_normal_week_has_an_alert": 0.182,
+    "warned_before_onset_data_time": 4,
+    "warned_before_onset_visible": 1,
+    "flagged_within_7_days_after_onset": 4,
+    "false_alert_day_rate": 0.0416,
+    "false_alert_episodes_per_port_month": 0.569,
+    "normal_port_days": 15290
+  }
+}

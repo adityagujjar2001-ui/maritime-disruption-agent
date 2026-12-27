@@ -1,0 +1,9 @@
+.env
+.streamlit/secrets.toml
+__pycache__/
+.pytest_cache/
+data/cache/
+data/processed/
+reports/preds_*.parquet
+reports/oos_*.parquet
+*.log

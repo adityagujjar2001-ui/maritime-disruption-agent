@@ -1,0 +1,32 @@
+{
+  "production minus xgb_direct_anchored": [
+    -0.141,
+    -0.273,
+    -0.042
+  ],
+  "production minus seasonal_naive": [
+    -5.458,
+    -6.106,
+    -4.797
+  ],
+  "production minus seasonal_ma4": [
+    -1.202,
+    -1.485,
+    -0.958
+  ],
+  "production minus ma7": [
+    -0.984,
+    -1.367,
+    -0.623
+  ],
+  "production minus ma28": [
+    -0.337,
+    -0.471,
+    -0.222
+  ],
+  "production minus sarimax": [
+    -0.125,
+    -0.234,
+    0.004
+  ]
+}

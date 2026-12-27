@@ -1,0 +1,11 @@
+event_group,portname,onset,class,lead_days_data_time,lead_days_visible,days_after_onset_first_alert
+SUEZ_2021,Suez Canal,2021-03-23,sudden_exogenous,,,
+PANAMA_2022_DRAFT,Panama Canal,2022-03-09,emerging_environmental,,,
+TAIWAN_2022,Taiwan Strait,2022-08-04,planned_or_announced_security,,,
+SUEZ_AFFINITY_2022,Suez Canal,2022-08-31,sudden_exogenous,,,
+SUEZ_XIN_HAI_TONG_2023,Suez Canal,2023-05-25,sudden_exogenous,,,
+PANAMA_DROUGHT_2023,Panama Canal,2023-07-30,emerging_environmental,,,
+RED_SEA_2023,Bab el-Mandeb Strait,2023-12-15,emerging_security_disruption,,,
+RED_SEA_2023,Suez Canal,2023-12-15,emerging_security_disruption,,,
+HORMUZ_2025,Strait of Hormuz,2025-06-23,rapid_geopolitical_escalation,,,
+HORMUZ_2026,Strait of Hormuz,2026-02-28,sudden_geopolitical,,,

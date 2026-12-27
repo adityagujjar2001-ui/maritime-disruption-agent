@@ -1,0 +1,11 @@
+event_group,event_name,portname,onset_date,end_date,predictability_class,name_truncated
+SUEZ_2021,Ever Given grounding and Suez Canal blockage,Suez Canal,2021-03-23,2021-03-29,sudden_exogenous,false
+PANAMA_2022_DRAFT,Panama Canal temporary Neopanamax draft restri...,Panama Canal,2022-03-09,2022-05-06,emerging_environmental,true
+TAIWAN_2022,PLA live-fire exercises and no-navigation zone...,Taiwan Strait,2022-08-04,2022-08-07,planned_or_announced_security,true
+SUEZ_AFFINITY_2022,Affinity V grounding and brief Suez Canal bloc...,Suez Canal,2022-08-31,2022-09-01,sudden_exogenous,true
+SUEZ_XIN_HAI_TONG_2023,Xin Hai Tong 23 grounding and temporary Suez t...,Suez Canal,2023-05-25,2023-05-25,sudden_exogenous,true
+PANAMA_DROUGHT_2023,Panama Canal drought-driven daily transit capa...,Panama Canal,2023-07-30,2024-09-01,emerging_environmental,true
+RED_SEA_2023,Red Sea security crisis — Bab el-Mandeb vessel...,Bab el-Mandeb Strait,2023-12-15,2026-01-15,emerging_security_disruption,true
+RED_SEA_2023,Red Sea security crisis — Suez traffic diversion,Suez Canal,2023-12-15,2026-01-15,emerging_security_disruption,false
+HORMUZ_2025,Strait of Hormuz shipping avoidance and route ...,Strait of Hormuz,2025-06-23,2025-06-30,rapid_geopolitical_escalation,true
+HORMUZ_2026,2026 Strait of Hormuz conflict and major comme...,Strait of Hormuz,2026-02-28,2026-06-24,sudden_geopolitical,true

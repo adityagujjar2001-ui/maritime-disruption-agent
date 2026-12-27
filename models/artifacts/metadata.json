@@ -1,0 +1,1918 @@
+{
+  "model_version": "blend-20261220",
+  "trained_at": "2026-12-20T13:50:15+00:00",
+  "training_cutoff": "2026-07-12",
+  "data": {
+    "source": "static_csv",
+    "source_url": null,
+    "fetched_at": null,
+    "latest_observation": "2026-07-12",
+    "rows": 77000
+  },
+  "choice": {
+    "xgb_variant": "xgb_direct_anchored",
+    "default": "blend",
+    "selection_window": [
+      "2022-01-01",
+      "2024-12-31"
+    ],
+    "variant_wape_1_7": {
+      "xgb_direct_raw": 14.777,
+      "xgb_direct_ext": 14.708,
+      "xgb_direct_anchored": 14.536,
+      "xgb_pooled_horizon": 14.575,
+      "xgb_per_port": 15.021
+    },
+    "wape_difference_pp_with_95pct_interval": {
+      "xgb_direct_anchored minus blend": [
+        0.148,
+        0.086,
+        0.207
+      ],
+      "xgb_direct_anchored minus seasonal_naive": [
+        -4.847,
+        -5.271,
+        -4.463
+      ],
+      "xgb_direct_anchored minus seasonal_ma4": [
+        -1.116,
+        -1.369,
+        -0.881
+      ],
+      "xgb_direct_anchored minus ma7": [
+        -0.605,
+        -0.833,
+        -0.374
+      ],
+      "xgb_direct_anchored minus ma28": [
+        -0.1,
+        -0.189,
+        -0.005
+      ],
+      "xgb_direct_anchored minus sarimax": [
+        0.051,
+        -0.076,
+        0.172
+      ]
+    },
+    "champions": {
+      "Bab el-Mandeb Strait": {
+        "1-7": "blend",
+        "8-16": "blend"
+      },
+      "Cape of Good Hope": {
+        "1-7": "blend",
+        "8-16": "blend"
+      },
+      "Gibraltar Strait": {
+        "1-7": "blend",
+        "8-16": "blend"
+      },
+      "Malacca Strait": {
+        "1-7": "blend",
+        "8-16": "blend"
+      },
+      "Panama Canal": {
+        "1-7": "blend",
+        "8-16": "blend"
+      },
+      "Strait of Hormuz": {
+        "1-7": "blend",
+        "8-16": "blend"
+      },
+      "Suez Canal": {
+        "1-7": "ma28",
+        "8-16": "ma28"
+      },
+      "Taiwan Strait": {
+        "1-7": "blend",
+        "8-16": "blend"
+      }
+    }
+  },
+  "metrics": {
+    "n_container": {
+      "holdout": "2025-01-01 to 2026-07-12",
+      "overall_h1_7": [
+        {
+          "model": "production",
+          "n": 31024,
+          "MAE": 4.385,
+          "RMSE": 7.119,
+          "WAPE": 14.635,
+          "R2": 0.941,
+          "bias": 0.052,
+          "bias_pct": 0.173
+        },
+        {
+          "model": "xgb_direct_anchored",
+          "n": 31024,
+          "MAE": 4.428,
+          "RMSE": 7.127,
+          "WAPE": 14.777,
+          "R2": 0.941,
+          "bias": 0.014,
+          "bias_pct": 0.047
+        },
+        {
+          "model": "sarimax",
+          "n": 31024,
+          "MAE": 4.423,
+          "RMSE": 7.237,
+          "WAPE": 14.76,
+          "R2": 0.939,
+          "bias": 0.096,
+          "bias_pct": 0.32
+        },
+        {
+          "model": "seasonal_naive",
+          "n": 31024,
+          "MAE": 6.021,
+          "RMSE": 9.632,
+          "WAPE": 20.093,
+          "R2": 0.892,
+          "bias": 0.053,
+          "bias_pct": 0.178
+        },
+        {
+          "model": "ma28",
+          "n": 31024,
+          "MAE": 4.486,
+          "RMSE": 7.27,
+          "WAPE": 14.972,
+          "R2": 0.938,
+          "bias": 0.062,
+          "bias_pct": 0.208
+        }
+      ],
+      "by_port_h1_7": [
+        {
+          "portname": "Suez Canal",
+          "model": "production",
+          "n": 3878,
+          "MAE": 2.129,
+          "RMSE": 2.697,
+          "WAPE": 23.712,
+          "R2": -0.002,
+          "bias": 0.003,
+          "bias_pct": 0.03
+        },
+        {
+          "portname": "Suez Canal",
+          "model": "seasonal_naive",
+          "n": 3878,
+          "MAE": 2.894,
+          "RMSE": 3.678,
+          "WAPE": 32.236,
+          "R2": -0.862,
+          "bias": -0.012,
+          "bias_pct": -0.135
+        },
+        {
+          "portname": "Bab el-Mandeb Strait",
+          "model": "production",
+          "n": 3878,
+          "MAE": 2.059,
+          "RMSE": 2.545,
+          "WAPE": 32.895,
+          "R2": -0.002,
+          "bias": 0.062,
+          "bias_pct": 0.993
+        },
+        {
+          "portname": "Bab el-Mandeb Strait",
+          "model": "seasonal_naive",
+          "n": 3878,
+          "MAE": 2.857,
+          "RMSE": 3.58,
+          "WAPE": 45.628,
+          "R2": -0.983,
+          "bias": 0.026,
+          "bias_pct": 0.412
+        },
+        {
+          "portname": "Strait of Hormuz",
+          "model": "production",
+          "n": 3878,
+          "MAE": 3.937,
+          "RMSE": 5.473,
+          "WAPE": 29.653,
+          "R2": 0.621,
+          "bias": 0.306,
+          "bias_pct": 2.304
+        },
+        {
+          "portname": "Strait of Hormuz",
+          "model": "seasonal_naive",
+          "n": 3878,
+          "MAE": 4.811,
+          "RMSE": 7.008,
+          "WAPE": 36.236,
+          "R2": 0.378,
+          "bias": 0.175,
+          "bias_pct": 1.317
+        },
+        {
+          "portname": "Panama Canal",
+          "model": "production",
+          "n": 3878,
+          "MAE": 1.619,
+          "RMSE": 2.032,
+          "WAPE": 20.546,
+          "R2": 0.283,
+          "bias": 0.037,
+          "bias_pct": 0.469
+        },
+        {
+          "portname": "Panama Canal",
+          "model": "seasonal_naive",
+          "n": 3878,
+          "MAE": 2.12,
+          "RMSE": 2.693,
+          "WAPE": 26.915,
+          "R2": -0.259,
+          "bias": 0.009,
+          "bias_pct": 0.115
+        },
+        {
+          "portname": "Malacca Strait",
+          "model": "production",
+          "n": 3878,
+          "MAE": 5.765,
+          "RMSE": 7.368,
+          "WAPE": 9.421,
+          "R2": -0.021,
+          "bias": 0.297,
+          "bias_pct": 0.485
+        },
+        {
+          "portname": "Malacca Strait",
+          "model": "seasonal_naive",
+          "n": 3878,
+          "MAE": 7.968,
+          "RMSE": 10.109,
+          "WAPE": 13.021,
+          "R2": -0.923,
+          "bias": 0.024,
+          "bias_pct": 0.039
+        },
+        {
+          "portname": "Taiwan Strait",
+          "model": "production",
+          "n": 3878,
+          "MAE": 9.901,
+          "RMSE": 15.001,
+          "WAPE": 11.058,
+          "R2": 0.058,
+          "bias": -0.241,
+          "bias_pct": -0.269
+        },
+        {
+          "portname": "Taiwan Strait",
+          "model": "seasonal_naive",
+          "n": 3878,
+          "MAE": 14.497,
+          "RMSE": 20.411,
+          "WAPE": 16.191,
+          "R2": -0.744,
+          "bias": 0.242,
+          "bias_pct": 0.27
+        },
+        {
+          "portname": "Gibraltar Strait",
+          "model": "production",
+          "n": 3878,
+          "MAE": 4.451,
+          "RMSE": 5.658,
+          "WAPE": 13.799,
+          "R2": 0.059,
+          "bias": -0.069,
+          "bias_pct": -0.214
+        },
+        {
+          "portname": "Gibraltar Strait",
+          "model": "seasonal_naive",
+          "n": 3878,
+          "MAE": 5.912,
+          "RMSE": 7.573,
+          "WAPE": 18.326,
+          "R2": -0.685,
+          "bias": -0.023,
+          "bias_pct": -0.07
+        },
+        {
+          "portname": "Cape of Good Hope",
+          "model": "production",
+          "n": 3878,
+          "MAE": 5.221,
+          "RMSE": 6.8,
+          "WAPE": 25.677,
+          "R2": 0.016,
+          "bias": 0.021,
+          "bias_pct": 0.102
+        },
+        {
+          "portname": "Cape of Good Hope",
+          "model": "seasonal_naive",
+          "n": 3878,
+          "MAE": 7.107,
+          "RMSE": 9.132,
+          "WAPE": 34.954,
+          "R2": -0.774,
+          "bias": -0.013,
+          "bias_pct": -0.066
+        }
+      ],
+      "by_horizon": [
+        {
+          "horizon": 1,
+          "model": "production",
+          "n": 4456,
+          "MAE": 4.344,
+          "RMSE": 6.955,
+          "WAPE": 14.497,
+          "R2": 0.944,
+          "bias": 0.037,
+          "bias_pct": 0.124
+        },
+        {
+          "horizon": 1,
+          "model": "seasonal_naive",
+          "n": 4456,
+          "MAE": 6.016,
+          "RMSE": 9.619,
+          "WAPE": 20.077,
+          "R2": 0.892,
+          "bias": 0.047,
+          "bias_pct": 0.157
+        },
+        {
+          "horizon": 2,
+          "model": "production",
+          "n": 4448,
+          "MAE": 4.381,
+          "RMSE": 7.098,
+          "WAPE": 14.618,
+          "R2": 0.941,
+          "bias": 0.029,
+          "bias_pct": 0.097
+        },
+        {
+          "horizon": 2,
+          "model": "seasonal_naive",
+          "n": 4448,
+          "MAE": 6.018,
+          "RMSE": 9.624,
+          "WAPE": 20.081,
+          "R2": 0.892,
+          "bias": 0.051,
+          "bias_pct": 0.17
+        },
+        {
+          "horizon": 3,
+          "model": "production",
+          "n": 4440,
+          "MAE": 4.396,
+          "RMSE": 7.129,
+          "WAPE": 14.669,
+          "R2": 0.941,
+          "bias": 0.047,
+          "bias_pct": 0.157
+        },
+        {
+          "horizon": 3,
+          "model": "seasonal_naive",
+          "n": 4440,
+          "MAE": 6.02,
+          "RMSE": 9.629,
+          "WAPE": 20.088,
+          "R2": 0.892,
+          "bias": 0.052,
+          "bias_pct": 0.175
+        },
+        {
+          "horizon": 4,
+          "model": "production",
+          "n": 4432,
+          "MAE": 4.384,
+          "RMSE": 7.136,
+          "WAPE": 14.63,
+          "R2": 0.941,
+          "bias": 0.072,
+          "bias_pct": 0.239
+        },
+        {
+          "horizon": 4,
+          "model": "seasonal_naive",
+          "n": 4432,
+          "MAE": 6.022,
+          "RMSE": 9.635,
+          "WAPE": 20.097,
+          "R2": 0.892,
+          "bias": 0.051,
+          "bias_pct": 0.169
+        },
+        {
+          "horizon": 5,
+          "model": "production",
+          "n": 4424,
+          "MAE": 4.389,
+          "RMSE": 7.166,
+          "WAPE": 14.65,
+          "R2": 0.94,
+          "bias": 0.064,
+          "bias_pct": 0.213
+        },
+        {
+          "horizon": 5,
+          "model": "seasonal_naive",
+          "n": 4424,
+          "MAE": 6.024,
+          "RMSE": 9.639,
+          "WAPE": 20.107,
+          "R2": 0.892,
+          "bias": 0.058,
+          "bias_pct": 0.194
+        },
+        {
+          "horizon": 6,
+          "model": "production",
+          "n": 4416,
+          "MAE": 4.396,
+          "RMSE": 7.164,
+          "WAPE": 14.673,
+          "R2": 0.94,
+          "bias": 0.053,
+          "bias_pct": 0.178
+        },
+        {
+          "horizon": 6,
+          "model": "seasonal_naive",
+          "n": 4416,
+          "MAE": 6.024,
+          "RMSE": 9.64,
+          "WAPE": 20.104,
+          "R2": 0.892,
+          "bias": 0.058,
+          "bias_pct": 0.193
+        },
+        {
+          "horizon": 7,
+          "model": "production",
+          "n": 4408,
+          "MAE": 4.408,
+          "RMSE": 7.181,
+          "WAPE": 14.711,
+          "R2": 0.94,
+          "bias": 0.061,
+          "bias_pct": 0.205
+        },
+        {
+          "horizon": 7,
+          "model": "seasonal_naive",
+          "n": 4408,
+          "MAE": 6.022,
+          "RMSE": 9.641,
+          "WAPE": 20.098,
+          "R2": 0.892,
+          "bias": 0.056,
+          "bias_pct": 0.188
+        },
+        {
+          "horizon": 8,
+          "model": "production",
+          "n": 4400,
+          "MAE": 4.415,
+          "RMSE": 7.17,
+          "WAPE": 14.735,
+          "R2": 0.94,
+          "bias": 0.086,
+          "bias_pct": 0.288
+        },
+        {
+          "horizon": 8,
+          "model": "seasonal_naive",
+          "n": 4400,
+          "MAE": 5.954,
+          "RMSE": 9.479,
+          "WAPE": 19.874,
+          "R2": 0.895,
+          "bias": 0.069,
+          "bias_pct": 0.231
+        },
+        {
+          "horizon": 9,
+          "model": "production",
+          "n": 4392,
+          "MAE": 4.429,
+          "RMSE": 7.221,
+          "WAPE": 14.781,
+          "R2": 0.939,
+          "bias": 0.108,
+          "bias_pct": 0.36
+        },
+        {
+          "horizon": 9,
+          "model": "seasonal_naive",
+          "n": 4392,
+          "MAE": 5.959,
+          "RMSE": 9.486,
+          "WAPE": 19.886,
+          "R2": 0.895,
+          "bias": 0.073,
+          "bias_pct": 0.245
+        },
+        {
+          "horizon": 10,
+          "model": "production",
+          "n": 4384,
+          "MAE": 4.421,
+          "RMSE": 7.206,
+          "WAPE": 14.753,
+          "R2": 0.94,
+          "bias": 0.101,
+          "bias_pct": 0.336
+        },
+        {
+          "horizon": 10,
+          "model": "seasonal_naive",
+          "n": 4384,
+          "MAE": 5.956,
+          "RMSE": 9.487,
+          "WAPE": 19.877,
+          "R2": 0.895,
+          "bias": 0.071,
+          "bias_pct": 0.237
+        },
+        {
+          "horizon": 11,
+          "model": "production",
+          "n": 4376,
+          "MAE": 4.434,
+          "RMSE": 7.234,
+          "WAPE": 14.799,
+          "R2": 0.939,
+          "bias": 0.105,
+          "bias_pct": 0.351
+        },
+        {
+          "horizon": 11,
+          "model": "seasonal_naive",
+          "n": 4376,
+          "MAE": 5.96,
+          "RMSE": 9.494,
+          "WAPE": 19.889,
+          "R2": 0.895,
+          "bias": 0.071,
+          "bias_pct": 0.236
+        },
+        {
+          "horizon": 12,
+          "model": "production",
+          "n": 4368,
+          "MAE": 4.427,
+          "RMSE": 7.221,
+          "WAPE": 14.778,
+          "R2": 0.939,
+          "bias": 0.112,
+          "bias_pct": 0.375
+        },
+        {
+          "horizon": 12,
+          "model": "seasonal_naive",
+          "n": 4368,
+          "MAE": 5.962,
+          "RMSE": 9.499,
+          "WAPE": 19.9,
+          "R2": 0.895,
+          "bias": 0.078,
+          "bias_pct": 0.261
+        },
+        {
+          "horizon": 13,
+          "model": "production",
+          "n": 4360,
+          "MAE": 4.427,
+          "RMSE": 7.215,
+          "WAPE": 14.777,
+          "R2": 0.939,
+          "bias": 0.099,
+          "bias_pct": 0.33
+        },
+        {
+          "horizon": 13,
+          "model": "seasonal_naive",
+          "n": 4360,
+          "MAE": 5.967,
+          "RMSE": 9.506,
+          "WAPE": 19.917,
+          "R2": 0.895,
+          "bias": 0.077,
+          "bias_pct": 0.256
+        },
+        {
+          "horizon": 14,
+          "model": "production",
+          "n": 4352,
+          "MAE": 4.439,
+          "RMSE": 7.232,
+          "WAPE": 14.815,
+          "R2": 0.939,
+          "bias": 0.106,
+          "bias_pct": 0.352
+        },
+        {
+          "horizon": 14,
+          "model": "seasonal_naive",
+          "n": 4352,
+          "MAE": 5.97,
+          "RMSE": 9.509,
+          "WAPE": 19.923,
+          "R2": 0.895,
+          "bias": 0.073,
+          "bias_pct": 0.244
+        },
+        {
+          "horizon": 15,
+          "model": "production",
+          "n": 4344,
+          "MAE": 4.467,
+          "RMSE": 7.263,
+          "WAPE": 14.91,
+          "R2": 0.939,
+          "bias": 0.097,
+          "bias_pct": 0.324
+        },
+        {
+          "horizon": 15,
+          "model": "seasonal_naive",
+          "n": 4344,
+          "MAE": 6.003,
+          "RMSE": 9.51,
+          "WAPE": 20.037,
+          "R2": 0.895,
+          "bias": 0.069,
+          "bias_pct": 0.23
+        },
+        {
+          "horizon": 16,
+          "model": "production",
+          "n": 4336,
+          "MAE": 4.467,
+          "RMSE": 7.237,
+          "WAPE": 14.909,
+          "R2": 0.939,
+          "bias": 0.092,
+          "bias_pct": 0.308
+        },
+        {
+          "horizon": 16,
+          "model": "seasonal_naive",
+          "n": 4336,
+          "MAE": 6.0,
+          "RMSE": 9.511,
+          "WAPE": 20.029,
+          "R2": 0.895,
+          "bias": 0.08,
+          "bias_pct": 0.268
+        }
+      ],
+      "band_nominal": 0.8,
+      "band_coverage_by_port_h1_7": {
+        "Bab el-Mandeb Strait": 0.772,
+        "Cape of Good Hope": 0.794,
+        "Gibraltar Strait": 0.781,
+        "Malacca Strait": 0.813,
+        "Panama Canal": 0.796,
+        "Strait of Hormuz": 0.752,
+        "Suez Canal": 0.792,
+        "Taiwan Strait": 0.818
+      },
+      "band_coverage_overall_h1_7": 0.79
+    },
+    "n_total": {
+      "holdout": "2025-01-01 to 2026-07-12",
+      "overall_h1_7": [
+        {
+          "model": "production",
+          "n": 31024,
+          "MAE": 11.229,
+          "RMSE": 18.761,
+          "WAPE": 10.344,
+          "R2": 0.948,
+          "bias": 0.264,
+          "bias_pct": 0.243
+        },
+        {
+          "model": "xgb_direct_anchored",
+          "n": 31024,
+          "MAE": 11.404,
+          "RMSE": 19.04,
+          "WAPE": 10.504,
+          "R2": 0.947,
+          "bias": 0.449,
+          "bias_pct": 0.413
+        },
+        {
+          "model": "sarimax",
+          "n": 31024,
+          "MAE": 11.283,
+          "RMSE": 18.926,
+          "WAPE": 10.393,
+          "R2": 0.947,
+          "bias": 0.048,
+          "bias_pct": 0.044
+        },
+        {
+          "model": "seasonal_naive",
+          "n": 31024,
+          "MAE": 15.384,
+          "RMSE": 25.006,
+          "WAPE": 14.171,
+          "R2": 0.908,
+          "bias": 0.153,
+          "bias_pct": 0.141
+        },
+        {
+          "model": "ma28",
+          "n": 31024,
+          "MAE": 11.437,
+          "RMSE": 19.119,
+          "WAPE": 10.535,
+          "R2": 0.946,
+          "bias": 0.138,
+          "bias_pct": 0.127
+        }
+      ],
+      "by_port_h1_7": [
+        {
+          "portname": "Suez Canal",
+          "model": "production",
+          "n": 3878,
+          "MAE": 5.076,
+          "RMSE": 6.397,
+          "WAPE": 12.948,
+          "R2": 0.063,
+          "bias": -0.189,
+          "bias_pct": -0.482
+        },
+        {
+          "portname": "Suez Canal",
+          "model": "seasonal_naive",
+          "n": 3878,
+          "MAE": 7.051,
+          "RMSE": 8.879,
+          "WAPE": 17.985,
+          "R2": -0.805,
+          "bias": -0.088,
+          "bias_pct": -0.225
+        },
+        {
+          "portname": "Bab el-Mandeb Strait",
+          "model": "production",
+          "n": 3878,
+          "MAE": 5.227,
+          "RMSE": 6.469,
+          "WAPE": 15.384,
+          "R2": 0.002,
+          "bias": -0.176,
+          "bias_pct": -0.518
+        },
+        {
+          "portname": "Bab el-Mandeb Strait",
+          "model": "seasonal_naive",
+          "n": 3878,
+          "MAE": 7.321,
+          "RMSE": 8.979,
+          "WAPE": 21.545,
+          "R2": -0.924,
+          "bias": 0.017,
+          "bias_pct": 0.051
+        },
+        {
+          "portname": "Strait of Hormuz",
+          "model": "production",
+          "n": 3878,
+          "MAE": 15.897,
+          "RMSE": 22.697,
+          "WAPE": 22.509,
+          "R2": 0.688,
+          "bias": 1.617,
+          "bias_pct": 2.289
+        },
+        {
+          "portname": "Strait of Hormuz",
+          "model": "seasonal_naive",
+          "n": 3878,
+          "MAE": 19.337,
+          "RMSE": 28.027,
+          "WAPE": 27.381,
+          "R2": 0.524,
+          "bias": 0.72,
+          "bias_pct": 1.019
+        },
+        {
+          "portname": "Panama Canal",
+          "model": "production",
+          "n": 3878,
+          "MAE": 2.612,
+          "RMSE": 3.304,
+          "WAPE": 8.28,
+          "R2": 0.049,
+          "bias": 0.048,
+          "bias_pct": 0.152
+        },
+        {
+          "portname": "Panama Canal",
+          "model": "seasonal_naive",
+          "n": 3878,
+          "MAE": 3.519,
+          "RMSE": 4.412,
+          "WAPE": 11.156,
+          "R2": -0.695,
+          "bias": 0.008,
+          "bias_pct": 0.025
+        },
+        {
+          "portname": "Malacca Strait",
+          "model": "production",
+          "n": 3878,
+          "MAE": 12.679,
+          "RMSE": 16.381,
+          "WAPE": 5.486,
+          "R2": 0.15,
+          "bias": -0.257,
+          "bias_pct": -0.111
+        },
+        {
+          "portname": "Malacca Strait",
+          "model": "seasonal_naive",
+          "n": 3878,
+          "MAE": 17.555,
+          "RMSE": 22.684,
+          "WAPE": 7.596,
+          "R2": -0.629,
+          "bias": 0.093,
+          "bias_pct": 0.04
+        },
+        {
+          "portname": "Taiwan Strait",
+          "model": "production",
+          "n": 3878,
+          "MAE": 23.833,
+          "RMSE": 37.675,
+          "WAPE": 10.046,
+          "R2": 0.082,
+          "bias": 1.088,
+          "bias_pct": 0.459
+        },
+        {
+          "portname": "Taiwan Strait",
+          "model": "seasonal_naive",
+          "n": 3878,
+          "MAE": 34.556,
+          "RMSE": 50.612,
+          "WAPE": 14.566,
+          "R2": -0.657,
+          "bias": 0.595,
+          "bias_pct": 0.251
+        },
+        {
+          "portname": "Gibraltar Strait",
+          "model": "production",
+          "n": 3878,
+          "MAE": 12.105,
+          "RMSE": 15.897,
+          "WAPE": 8.997,
+          "R2": -0.032,
+          "bias": -0.185,
+          "bias_pct": -0.138
+        },
+        {
+          "portname": "Gibraltar Strait",
+          "model": "seasonal_naive",
+          "n": 3878,
+          "MAE": 16.635,
+          "RMSE": 21.708,
+          "WAPE": 12.364,
+          "R2": -0.924,
+          "bias": 0.018,
+          "bias_pct": 0.013
+        },
+        {
+          "portname": "Cape of Good Hope",
+          "model": "production",
+          "n": 3878,
+          "MAE": 12.405,
+          "RMSE": 16.323,
+          "WAPE": 13.749,
+          "R2": 0.032,
+          "bias": 0.167,
+          "bias_pct": 0.185
+        },
+        {
+          "portname": "Cape of Good Hope",
+          "model": "seasonal_naive",
+          "n": 3878,
+          "MAE": 17.097,
+          "RMSE": 22.146,
+          "WAPE": 18.949,
+          "R2": -0.781,
+          "bias": -0.136,
+          "bias_pct": -0.151
+        }
+      ],
+      "by_horizon": [
+        {
+          "horizon": 1,
+          "model": "production",
+          "n": 4456,
+          "MAE": 10.822,
+          "RMSE": 17.812,
+          "WAPE": 9.969,
+          "R2": 0.953,
+          "bias": 0.266,
+          "bias_pct": 0.245
+        },
+        {
+          "horizon": 1,
+          "model": "seasonal_naive",
+          "n": 4456,
+          "MAE": 15.36,
+          "RMSE": 24.965,
+          "WAPE": 14.15,
+          "R2": 0.908,
+          "bias": 0.148,
+          "bias_pct": 0.136
+        },
+        {
+          "horizon": 2,
+          "model": "production",
+          "n": 4448,
+          "MAE": 11.153,
+          "RMSE": 18.641,
+          "WAPE": 10.273,
+          "R2": 0.949,
+          "bias": 0.284,
+          "bias_pct": 0.262
+        },
+        {
+          "horizon": 2,
+          "model": "seasonal_naive",
+          "n": 4448,
+          "MAE": 15.371,
+          "RMSE": 24.98,
+          "WAPE": 14.159,
+          "R2": 0.908,
+          "bias": 0.152,
+          "bias_pct": 0.14
+        },
+        {
+          "horizon": 3,
+          "model": "production",
+          "n": 4440,
+          "MAE": 11.237,
+          "RMSE": 18.802,
+          "WAPE": 10.351,
+          "R2": 0.948,
+          "bias": 0.284,
+          "bias_pct": 0.261
+        },
+        {
+          "horizon": 3,
+          "model": "seasonal_naive",
+          "n": 4440,
+          "MAE": 15.377,
+          "RMSE": 24.995,
+          "WAPE": 14.165,
+          "R2": 0.908,
+          "bias": 0.166,
+          "bias_pct": 0.152
+        },
+        {
+          "horizon": 4,
+          "model": "production",
+          "n": 4432,
+          "MAE": 11.275,
+          "RMSE": 18.905,
+          "WAPE": 10.386,
+          "R2": 0.948,
+          "bias": 0.284,
+          "bias_pct": 0.261
+        },
+        {
+          "horizon": 4,
+          "model": "seasonal_naive",
+          "n": 4432,
+          "MAE": 15.38,
+          "RMSE": 25.006,
+          "WAPE": 14.167,
+          "R2": 0.908,
+          "bias": 0.161,
+          "bias_pct": 0.148
+        },
+        {
+          "horizon": 5,
+          "model": "production",
+          "n": 4424,
+          "MAE": 11.334,
+          "RMSE": 18.978,
+          "WAPE": 10.44,
+          "R2": 0.947,
+          "bias": 0.244,
+          "bias_pct": 0.225
+        },
+        {
+          "horizon": 5,
+          "model": "seasonal_naive",
+          "n": 4424,
+          "MAE": 15.394,
+          "RMSE": 25.025,
+          "WAPE": 14.18,
+          "R2": 0.908,
+          "bias": 0.154,
+          "bias_pct": 0.142
+        },
+        {
+          "horizon": 6,
+          "model": "production",
+          "n": 4416,
+          "MAE": 11.377,
+          "RMSE": 19.042,
+          "WAPE": 10.479,
+          "R2": 0.947,
+          "bias": 0.235,
+          "bias_pct": 0.216
+        },
+        {
+          "horizon": 6,
+          "model": "seasonal_naive",
+          "n": 4416,
+          "MAE": 15.404,
+          "RMSE": 25.039,
+          "WAPE": 14.189,
+          "R2": 0.908,
+          "bias": 0.153,
+          "bias_pct": 0.141
+        },
+        {
+          "horizon": 7,
+          "model": "production",
+          "n": 4408,
+          "MAE": 11.412,
+          "RMSE": 19.122,
+          "WAPE": 10.511,
+          "R2": 0.946,
+          "bias": 0.252,
+          "bias_pct": 0.232
+        },
+        {
+          "horizon": 7,
+          "model": "seasonal_naive",
+          "n": 4408,
+          "MAE": 15.402,
+          "RMSE": 25.031,
+          "WAPE": 14.186,
+          "R2": 0.908,
+          "bias": 0.139,
+          "bias_pct": 0.128
+        },
+        {
+          "horizon": 8,
+          "model": "production",
+          "n": 4400,
+          "MAE": 11.435,
+          "RMSE": 19.223,
+          "WAPE": 10.532,
+          "R2": 0.946,
+          "bias": 0.331,
+          "bias_pct": 0.305
+        },
+        {
+          "horizon": 8,
+          "model": "seasonal_naive",
+          "n": 4400,
+          "MAE": 15.513,
+          "RMSE": 24.931,
+          "WAPE": 14.289,
+          "R2": 0.909,
+          "bias": 0.172,
+          "bias_pct": 0.158
+        },
+        {
+          "horizon": 9,
+          "model": "production",
+          "n": 4392,
+          "MAE": 11.469,
+          "RMSE": 19.299,
+          "WAPE": 10.562,
+          "R2": 0.945,
+          "bias": 0.39,
+          "bias_pct": 0.359
+        },
+        {
+          "horizon": 9,
+          "model": "seasonal_naive",
+          "n": 4392,
+          "MAE": 15.523,
+          "RMSE": 24.948,
+          "WAPE": 14.296,
+          "R2": 0.909,
+          "bias": 0.179,
+          "bias_pct": 0.165
+        },
+        {
+          "horizon": 10,
+          "model": "production",
+          "n": 4384,
+          "MAE": 11.499,
+          "RMSE": 19.317,
+          "WAPE": 10.59,
+          "R2": 0.945,
+          "bias": 0.368,
+          "bias_pct": 0.339
+        },
+        {
+          "horizon": 10,
+          "model": "seasonal_naive",
+          "n": 4384,
+          "MAE": 15.531,
+          "RMSE": 24.962,
+          "WAPE": 14.303,
+          "R2": 0.909,
+          "bias": 0.181,
+          "bias_pct": 0.167
+        },
+        {
+          "horizon": 11,
+          "model": "production",
+          "n": 4376,
+          "MAE": 11.549,
+          "RMSE": 19.422,
+          "WAPE": 10.637,
+          "R2": 0.945,
+          "bias": 0.461,
+          "bias_pct": 0.424
+        },
+        {
+          "horizon": 11,
+          "model": "seasonal_naive",
+          "n": 4376,
+          "MAE": 15.542,
+          "RMSE": 24.979,
+          "WAPE": 14.314,
+          "R2": 0.908,
+          "bias": 0.191,
+          "bias_pct": 0.176
+        },
+        {
+          "horizon": 12,
+          "model": "production",
+          "n": 4368,
+          "MAE": 11.568,
+          "RMSE": 19.457,
+          "WAPE": 10.655,
+          "R2": 0.944,
+          "bias": 0.486,
+          "bias_pct": 0.447
+        },
+        {
+          "horizon": 12,
+          "model": "seasonal_naive",
+          "n": 4368,
+          "MAE": 15.546,
+          "RMSE": 24.989,
+          "WAPE": 14.319,
+          "R2": 0.908,
+          "bias": 0.195,
+          "bias_pct": 0.179
+        },
+        {
+          "horizon": 13,
+          "model": "production",
+          "n": 4360,
+          "MAE": 11.632,
+          "RMSE": 19.564,
+          "WAPE": 10.713,
+          "R2": 0.944,
+          "bias": 0.428,
+          "bias_pct": 0.394
+        },
+        {
+          "horizon": 13,
+          "model": "seasonal_naive",
+          "n": 4360,
+          "MAE": 15.55,
+          "RMSE": 25.0,
+          "WAPE": 14.322,
+          "R2": 0.908,
+          "bias": 0.19,
+          "bias_pct": 0.175
+        },
+        {
+          "horizon": 14,
+          "model": "production",
+          "n": 4352,
+          "MAE": 11.674,
+          "RMSE": 19.621,
+          "WAPE": 10.752,
+          "R2": 0.944,
+          "bias": 0.489,
+          "bias_pct": 0.45
+        },
+        {
+          "horizon": 14,
+          "model": "seasonal_naive",
+          "n": 4352,
+          "MAE": 15.55,
+          "RMSE": 25.006,
+          "WAPE": 14.322,
+          "R2": 0.908,
+          "bias": 0.178,
+          "bias_pct": 0.164
+        },
+        {
+          "horizon": 15,
+          "model": "production",
+          "n": 4344,
+          "MAE": 11.769,
+          "RMSE": 19.76,
+          "WAPE": 10.838,
+          "R2": 0.943,
+          "bias": 0.454,
+          "bias_pct": 0.418
+        },
+        {
+          "horizon": 15,
+          "model": "seasonal_naive",
+          "n": 4344,
+          "MAE": 15.884,
+          "RMSE": 25.693,
+          "WAPE": 14.627,
+          "R2": 0.903,
+          "bias": 0.148,
+          "bias_pct": 0.136
+        },
+        {
+          "horizon": 16,
+          "model": "production",
+          "n": 4336,
+          "MAE": 11.765,
+          "RMSE": 19.788,
+          "WAPE": 10.835,
+          "R2": 0.943,
+          "bias": 0.429,
+          "bias_pct": 0.395
+        },
+        {
+          "horizon": 16,
+          "model": "seasonal_naive",
+          "n": 4336,
+          "MAE": 15.884,
+          "RMSE": 25.7,
+          "WAPE": 14.628,
+          "R2": 0.903,
+          "bias": 0.172,
+          "bias_pct": 0.158
+        }
+      ],
+      "band_nominal": 0.8,
+      "band_coverage_by_port_h1_7": {
+        "Bab el-Mandeb Strait": 0.774,
+        "Cape of Good Hope": 0.813,
+        "Gibraltar Strait": 0.773,
+        "Malacca Strait": 0.796,
+        "Panama Canal": 0.794,
+        "Strait of Hormuz": 0.747,
+        "Suez Canal": 0.8,
+        "Taiwan Strait": 0.811
+      },
+      "band_coverage_overall_h1_7": 0.789
+    },
+    "capacity_container": {
+      "holdout": "2025-01-01 to 2026-07-12",
+      "overall_h1_7": [
+        {
+          "model": "production",
+          "n": 31024,
+          "MAE": 170124.232,
+          "RMSE": 260273.971,
+          "WAPE": 19.588,
+          "R2": 0.878,
+          "bias": -1772.694,
+          "bias_pct": -0.204
+        },
+        {
+          "model": "xgb_direct_anchored",
+          "n": 31024,
+          "MAE": 170922.964,
+          "RMSE": 260768.405,
+          "WAPE": 19.679,
+          "R2": 0.878,
+          "bias": -5302.829,
+          "bias_pct": -0.611
+        },
+        {
+          "model": "sarimax",
+          "n": 31024,
+          "MAE": 172006.308,
+          "RMSE": 264121.696,
+          "WAPE": 19.804,
+          "R2": 0.875,
+          "bias": 2105.293,
+          "bias_pct": 0.242
+        },
+        {
+          "model": "seasonal_naive",
+          "n": 31024,
+          "MAE": 231558.325,
+          "RMSE": 353188.678,
+          "WAPE": 26.661,
+          "R2": 0.776,
+          "bias": 934.19,
+          "bias_pct": 0.108
+        },
+        {
+          "model": "ma28",
+          "n": 31024,
+          "MAE": 173083.458,
+          "RMSE": 264183.067,
+          "WAPE": 19.928,
+          "R2": 0.875,
+          "bias": 38.391,
+          "bias_pct": 0.004
+        }
+      ],
+      "by_port_h1_7": [
+        {
+          "portname": "Suez Canal",
+          "model": "production",
+          "n": 3878,
+          "MAE": 69956.145,
+          "RMSE": 89615.874,
+          "WAPE": 34.149,
+          "R2": 0.023,
+          "bias": -2854.714,
+          "bias_pct": -1.394
+        },
+        {
+          "portname": "Suez Canal",
+          "model": "seasonal_naive",
+          "n": 3878,
+          "MAE": 92904.732,
+          "RMSE": 121904.311,
+          "WAPE": 45.352,
+          "R2": -0.808,
+          "bias": -2144.282,
+          "bias_pct": -1.047
+        },
+        {
+          "portname": "Bab el-Mandeb Strait",
+          "model": "production",
+          "n": 3878,
+          "MAE": 34974.598,
+          "RMSE": 43757.267,
+          "WAPE": 39.738,
+          "R2": -0.055,
+          "bias": 1140.012,
+          "bias_pct": 1.295
+        },
+        {
+          "portname": "Bab el-Mandeb Strait",
+          "model": "seasonal_naive",
+          "n": 3878,
+          "MAE": 48136.841,
+          "RMSE": 60387.272,
+          "WAPE": 54.693,
+          "R2": -1.009,
+          "bias": 187.445,
+          "bias_pct": 0.213
+        },
+        {
+          "portname": "Strait of Hormuz",
+          "model": "production",
+          "n": 3878,
+          "MAE": 117507.597,
+          "RMSE": 160389.482,
+          "WAPE": 33.976,
+          "R2": 0.552,
+          "bias": 6556.243,
+          "bias_pct": 1.896
+        },
+        {
+          "portname": "Strait of Hormuz",
+          "model": "seasonal_naive",
+          "n": 3878,
+          "MAE": 145217.195,
+          "RMSE": 204598.982,
+          "WAPE": 41.988,
+          "R2": 0.27,
+          "bias": 5087.408,
+          "bias_pct": 1.471
+        },
+        {
+          "portname": "Panama Canal",
+          "model": "production",
+          "n": 3878,
+          "MAE": 73322.318,
+          "RMSE": 91406.431,
+          "WAPE": 24.703,
+          "R2": 0.19,
+          "bias": 3066.117,
+          "bias_pct": 1.033
+        },
+        {
+          "portname": "Panama Canal",
+          "model": "seasonal_naive",
+          "n": 3878,
+          "MAE": 97269.373,
+          "RMSE": 122831.558,
+          "WAPE": 32.77,
+          "R2": -0.463,
+          "bias": 84.48,
+          "bias_pct": 0.028
+        },
+        {
+          "portname": "Malacca Strait",
+          "model": "production",
+          "n": 3878,
+          "MAE": 247130.961,
+          "RMSE": 305970.221,
+          "WAPE": 13.202,
+          "R2": 0.018,
+          "bias": -15720.482,
+          "bias_pct": -0.84
+        },
+        {
+          "portname": "Malacca Strait",
+          "model": "seasonal_naive",
+          "n": 3878,
+          "MAE": 331334.207,
+          "RMSE": 412038.253,
+          "WAPE": 17.7,
+          "R2": -0.781,
+          "bias": 365.077,
+          "bias_pct": 0.02
+        },
+        {
+          "portname": "Taiwan Strait",
+          "model": "production",
+          "n": 3878,
+          "MAE": 281775.166,
+          "RMSE": 390928.359,
+          "WAPE": 14.942,
+          "R2": 0.023,
+          "bias": -9129.95,
+          "bias_pct": -0.484
+        },
+        {
+          "portname": "Taiwan Strait",
+          "model": "seasonal_naive",
+          "n": 3878,
+          "MAE": 391392.799,
+          "RMSE": 525738.818,
+          "WAPE": 20.755,
+          "R2": -0.768,
+          "bias": 4604.88,
+          "bias_pct": 0.244
+        },
+        {
+          "portname": "Gibraltar Strait",
+          "model": "production",
+          "n": 3878,
+          "MAE": 194156.375,
+          "RMSE": 241618.869,
+          "WAPE": 19.628,
+          "R2": -0.006,
+          "bias": 1958.797,
+          "bias_pct": 0.198
+        },
+        {
+          "portname": "Gibraltar Strait",
+          "model": "seasonal_naive",
+          "n": 3878,
+          "MAE": 263828.83,
+          "RMSE": 331825.559,
+          "WAPE": 26.671,
+          "R2": -0.897,
+          "bias": -1518.353,
+          "bias_pct": -0.153
+        },
+        {
+          "portname": "Cape of Good Hope",
+          "model": "production",
+          "n": 3878,
+          "MAE": 342170.695,
+          "RMSE": 439422.644,
+          "WAPE": 27.033,
+          "R2": 0.023,
+          "bias": 802.426,
+          "bias_pct": 0.063
+        },
+        {
+          "portname": "Cape of Good Hope",
+          "model": "seasonal_naive",
+          "n": 3878,
+          "MAE": 482382.622,
+          "RMSE": 605142.375,
+          "WAPE": 38.11,
+          "R2": -0.852,
+          "bias": 806.864,
+          "bias_pct": 0.064
+        }
+      ],
+      "by_horizon": [
+        {
+          "horizon": 1,
+          "model": "production",
+          "n": 4456,
+          "MAE": 169408.906,
+          "RMSE": 258420.59,
+          "WAPE": 19.507,
+          "R2": 0.88,
+          "bias": -2753.487,
+          "bias_pct": -0.317
+        },
+        {
+          "horizon": 1,
+          "model": "seasonal_naive",
+          "n": 4456,
+          "MAE": 231450.641,
+          "RMSE": 352901.386,
+          "WAPE": 26.651,
+          "R2": 0.776,
+          "bias": 755.346,
+          "bias_pct": 0.087
+        },
+        {
+          "horizon": 2,
+          "model": "production",
+          "n": 4448,
+          "MAE": 170412.912,
+          "RMSE": 260965.445,
+          "WAPE": 19.619,
+          "R2": 0.878,
+          "bias": -2680.065,
+          "bias_pct": -0.309
+        },
+        {
+          "horizon": 2,
+          "model": "seasonal_naive",
+          "n": 4448,
+          "MAE": 231671.626,
+          "RMSE": 353181.642,
+          "WAPE": 26.671,
+          "R2": 0.776,
+          "bias": 857.272,
+          "bias_pct": 0.099
+        },
+        {
+          "horizon": 3,
+          "model": "production",
+          "n": 4440,
+          "MAE": 169899.763,
+          "RMSE": 259664.126,
+          "WAPE": 19.558,
+          "R2": 0.879,
+          "bias": -3106.478,
+          "bias_pct": -0.358
+        },
+        {
+          "horizon": 3,
+          "model": "seasonal_naive",
+          "n": 4440,
+          "MAE": 231533.03,
+          "RMSE": 353101.157,
+          "WAPE": 26.654,
+          "R2": 0.776,
+          "bias": 639.394,
+          "bias_pct": 0.074
+        },
+        {
+          "horizon": 4,
+          "model": "production",
+          "n": 4432,
+          "MAE": 170361.888,
+          "RMSE": 260596.508,
+          "WAPE": 19.613,
+          "R2": 0.878,
+          "bias": -1099.954,
+          "bias_pct": -0.127
+        },
+        {
+          "horizon": 4,
+          "model": "seasonal_naive",
+          "n": 4432,
+          "MAE": 231442.446,
+          "RMSE": 353075.657,
+          "WAPE": 26.645,
+          "R2": 0.776,
+          "bias": 836.577,
+          "bias_pct": 0.096
+        },
+        {
+          "horizon": 5,
+          "model": "production",
+          "n": 4424,
+          "MAE": 169835.483,
+          "RMSE": 260219.378,
+          "WAPE": 19.558,
+          "R2": 0.878,
+          "bias": -1497.497,
+          "bias_pct": -0.172
+        },
+        {
+          "horizon": 5,
+          "model": "seasonal_naive",
+          "n": 4424,
+          "MAE": 231588.922,
+          "RMSE": 353280.935,
+          "WAPE": 26.669,
+          "R2": 0.776,
+          "bias": 1099.672,
+          "bias_pct": 0.127
+        },
+        {
+          "horizon": 6,
+          "model": "production",
+          "n": 4416,
+          "MAE": 169954.168,
+          "RMSE": 260532.771,
+          "WAPE": 19.567,
+          "R2": 0.878,
+          "bias": -957.174,
+          "bias_pct": -0.11
+        },
+        {
+          "horizon": 6,
+          "model": "seasonal_naive",
+          "n": 4416,
+          "MAE": 231597.577,
+          "RMSE": 353371.044,
+          "WAPE": 26.664,
+          "R2": 0.776,
+          "bias": 1075.229,
+          "bias_pct": 0.124
+        },
+        {
+          "horizon": 7,
+          "model": "production",
+          "n": 4408,
+          "MAE": 171003.364,
+          "RMSE": 261523.635,
+          "WAPE": 19.691,
+          "R2": 0.877,
+          "bias": -291.749,
+          "bias_pct": -0.034
+        },
+        {
+          "horizon": 7,
+          "model": "seasonal_naive",
+          "n": 4408,
+          "MAE": 231624.809,
+          "RMSE": 353412.429,
+          "WAPE": 26.671,
+          "R2": 0.775,
+          "bias": 1280.3,
+          "bias_pct": 0.147
+        },
+        {
+          "horizon": 8,
+          "model": "production",
+          "n": 4400,
+          "MAE": 171621.309,
+          "RMSE": 262569.0,
+          "WAPE": 19.762,
+          "R2": 0.876,
+          "bias": 255.038,
+          "bias_pct": 0.029
+        },
+        {
+          "horizon": 8,
+          "model": "seasonal_naive",
+          "n": 4400,
+          "MAE": 229503.265,
+          "RMSE": 352397.23,
+          "WAPE": 26.427,
+          "R2": 0.777,
+          "bias": 653.574,
+          "bias_pct": 0.075
+        },
+        {
+          "horizon": 9,
+          "model": "production",
+          "n": 4392,
+          "MAE": 172077.377,
+          "RMSE": 263037.362,
+          "WAPE": 19.811,
+          "R2": 0.876,
+          "bias": 689.842,
+          "bias_pct": 0.079
+        },
+        {
+          "horizon": 9,
+          "model": "seasonal_naive",
+          "n": 4392,
+          "MAE": 229653.092,
+          "RMSE": 352635.47,
+          "WAPE": 26.44,
+          "R2": 0.777,
+          "bias": 774.782,
+          "bias_pct": 0.089
+        },
+        {
+          "horizon": 10,
+          "model": "production",
+          "n": 4384,
+          "MAE": 172125.531,
+          "RMSE": 263619.516,
+          "WAPE": 19.814,
+          "R2": 0.875,
+          "bias": 165.488,
+          "bias_pct": 0.019
+        },
+        {
+          "horizon": 10,
+          "model": "seasonal_naive",
+          "n": 4384,
+          "MAE": 229456.38,
+          "RMSE": 352362.361,
+          "WAPE": 26.414,
+          "R2": 0.777,
+          "bias": 498.14,
+          "bias_pct": 0.057
+        },
+        {
+          "horizon": 11,
+          "model": "production",
+          "n": 4376,
+          "MAE": 171890.858,
+          "RMSE": 262997.69,
+          "WAPE": 19.789,
+          "R2": 0.876,
+          "bias": 390.439,
+          "bias_pct": 0.045
+        },
+        {
+          "horizon": 11,
+          "model": "seasonal_naive",
+          "n": 4376,
+          "MAE": 229436.091,
+          "RMSE": 352343.872,
+          "WAPE": 26.413,
+          "R2": 0.777,
+          "bias": 685.69,
+          "bias_pct": 0.079
+        },
+        {
+          "horizon": 12,
+          "model": "production",
+          "n": 4368,
+          "MAE": 172247.075,
+          "RMSE": 263218.525,
+          "WAPE": 19.831,
+          "R2": 0.876,
+          "bias": 494.22,
+          "bias_pct": 0.057
+        },
+        {
+          "horizon": 12,
+          "model": "seasonal_naive",
+          "n": 4368,
+          "MAE": 229560.111,
+          "RMSE": 352560.563,
+          "WAPE": 26.43,
+          "R2": 0.777,
+          "bias": 795.212,
+          "bias_pct": 0.092
+        },
+        {
+          "horizon": 13,
+          "model": "production",
+          "n": 4360,
+          "MAE": 172612.382,
+          "RMSE": 263844.015,
+          "WAPE": 19.871,
+          "R2": 0.875,
+          "bias": 265.716,
+          "bias_pct": 0.031
+        },
+        {
+          "horizon": 13,
+          "model": "seasonal_naive",
+          "n": 4360,
+          "MAE": 229661.513,
+          "RMSE": 352773.086,
+          "WAPE": 26.439,
+          "R2": 0.777,
+          "bias": 866.765,
+          "bias_pct": 0.1
+        },
+        {
+          "horizon": 14,
+          "model": "production",
+          "n": 4352,
+          "MAE": 172400.2,
+          "RMSE": 264292.145,
+          "WAPE": 19.848,
+          "R2": 0.875,
+          "bias": 519.127,
+          "bias_pct": 0.06
+        },
+        {
+          "horizon": 14,
+          "model": "seasonal_naive",
+          "n": 4352,
+          "MAE": 229762.324,
+          "RMSE": 352885.534,
+          "WAPE": 26.452,
+          "R2": 0.777,
+          "bias": 1006.96,
+          "bias_pct": 0.116
+        },
+        {
+          "horizon": 15,
+          "model": "production",
+          "n": 4344,
+          "MAE": 173415.954,
+          "RMSE": 265662.985,
+          "WAPE": 19.962,
+          "R2": 0.873,
+          "bias": 727.728,
+          "bias_pct": 0.084
+        },
+        {
+          "horizon": 15,
+          "model": "seasonal_naive",
+          "n": 4344,
+          "MAE": 231155.213,
+          "RMSE": 350554.174,
+          "WAPE": 26.609,
+          "R2": 0.78,
+          "bias": 199.652,
+          "bias_pct": 0.023
+        },
+        {
+          "horizon": 16,
+          "model": "production",
+          "n": 4336,
+          "MAE": 173758.657,
+          "RMSE": 265809.098,
+          "WAPE": 20.005,
+          "R2": 0.873,
+          "bias": 1300.237,
+          "bias_pct": 0.15
+        },
+        {
+          "horizon": 16,
+          "model": "seasonal_naive",
+          "n": 4336,
+          "MAE": 231038.544,
+          "RMSE": 350491.114,
+          "WAPE": 26.6,
+          "R2": 0.78,
+          "bias": 619.346,
+          "bias_pct": 0.071
+        }
+      ],
+      "band_nominal": 0.8,
+      "band_coverage_by_port_h1_7": {
+        "Bab el-Mandeb Strait": 0.769,
+        "Cape of Good Hope": 0.813,
+        "Gibraltar Strait": 0.792,
+        "Malacca Strait": 0.799,
+        "Panama Canal": 0.787,
+        "Strait of Hormuz": 0.769,
+        "Suez Canal": 0.779,
+        "Taiwan Strait": 0.786
+      },
+      "band_coverage_overall_h1_7": 0.787
+    }
+  },
+  "horizons": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16
+  ],
+  "python": "3.13.18",
+  "packages": {
+    "xgboost": "3.4.1",
+    "pandas": "3.0.5",
+    "numpy": "2.5.3",
+    "statsmodels": "0.15.0",
+    "scikit-learn": "1.9.1"
+  }
+}

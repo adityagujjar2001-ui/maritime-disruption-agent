@@ -1,0 +1,81 @@
+{
+  "xgb_variant": "xgb_direct_anchored",
+  "default": "blend",
+  "selection_window": [
+    "2022-01-01",
+    "2024-12-31"
+  ],
+  "variant_wape_1_7": {
+    "xgb_direct_raw": 14.777,
+    "xgb_direct_ext": 14.708,
+    "xgb_direct_anchored": 14.536,
+    "xgb_pooled_horizon": 14.575,
+    "xgb_per_port": 15.021
+  },
+  "wape_difference_pp_with_95pct_interval": {
+    "xgb_direct_anchored minus blend": [
+      0.148,
+      0.086,
+      0.207
+    ],
+    "xgb_direct_anchored minus seasonal_naive": [
+      -4.847,
+      -5.271,
+      -4.463
+    ],
+    "xgb_direct_anchored minus seasonal_ma4": [
+      -1.116,
+      -1.369,
+      -0.881
+    ],
+    "xgb_direct_anchored minus ma7": [
+      -0.605,
+      -0.833,
+      -0.374
+    ],
+    "xgb_direct_anchored minus ma28": [
+      -0.1,
+      -0.189,
+      -0.005
+    ],
+    "xgb_direct_anchored minus sarimax": [
+      0.051,
+      -0.076,
+      0.172
+    ]
+  },
+  "champions": {
+    "Bab el-Mandeb Strait": {
+      "1-7": "blend",
+      "8-16": "blend"
+    },
+    "Cape of Good Hope": {
+      "1-7": "blend",
+      "8-16": "blend"
+    },
+    "Gibraltar Strait": {
+      "1-7": "blend",
+      "8-16": "blend"
+    },
+    "Malacca Strait": {
+      "1-7": "blend",
+      "8-16": "blend"
+    },
+    "Panama Canal": {
+      "1-7": "blend",
+      "8-16": "blend"
+    },
+    "Strait of Hormuz": {
+      "1-7": "blend",
+      "8-16": "blend"
+    },
+    "Suez Canal": {
+      "1-7": "ma28",
+      "8-16": "ma28"
+    },
+    "Taiwan Strait": {
+      "1-7": "blend",
+      "8-16": "blend"
+    }
+  }
+}

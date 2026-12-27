@@ -1,0 +1,80 @@
+# Risk-index configuration. Every number that shapes the score lives here.
+#
+# STATUS: provisional. Traffic anchors come from each chokepoint's own normal days. Everything else is a
+# judgement: there is no historical archive of weather forecasts, news, GDACS or notices to calibrate against.
+calibration_status: "Provisional. Traffic backtested on 2020-2026; external factors not calibrated."
+
+# How factors combine:  index = 100 x (1 - product(1 - cap_i x subscore_i / 100))
+# `cap` is the highest index a factor can produce alone. A weighted average was rejected because it dilutes:
+# a fully closed strait with calm weather would have scored about 30.
+caps:
+  traffic: 0.85
+  operations: 0.85
+  security: 0.70
+  disaster: 0.60
+  weather: 0.50
+  economic: 0.0        # context only: World Bank series are annual and cannot move a 7-day score
+
+# Share of total evidence each factor represents, used only for the completeness figure.
+completeness_weights: {traffic: 0.35, security: 0.20, operations: 0.20, weather: 0.15, disaster: 0.10}
+completeness:
+  limited_below: 0.85        # label "limited evidence"
+  insufficient_below: 0.50   # a Low or Moderate result is reported as "Insufficient data" instead
+
+bands:                       # display defaults from the requirements document, not validated thresholds
+  - {name: Low, from: 0}
+  - {name: Moderate, from: 30}
+  - {name: High, from: 60}
+  - {name: Critical, from: 80}
+
+traffic:
+  # Shortfall = 1 - traffic / normal. 0 at `lo` (90th percentile of this chokepoint's own past normal days),
+  # 100 at lo + span.
+  lo_quantile: 0.90
+  span: 0.50
+  lo_default: 0.15
+  weights: {forecast_shortfall: 0.45, recent_shortfall: 0.25, persistence: 0.15, fleet_corroboration: 0.15}
+  persistence_days: 14
+
+weather:
+  # value -> subscore, linear between points, worst variable wins.
+  wave_height_m:      {strait: [[2.5, 0], [4, 35], [6, 70], [9, 100]], open_ocean: [[4, 0], [6, 35], [9, 70], [12, 100]]}
+  wind_gust_kmh:      {strait: [[60, 0], [90, 40], [120, 80], [150, 100]], open_ocean: [[75, 0], [100, 35], [130, 70], [165, 100]], canal: [[45, 0], [65, 40], [90, 80], [120, 100]]}
+  precipitation_mm:   {strait: [[80, 0], [200, 30]], open_ocean: [[100, 0], [250, 20]], canal: [[60, 0], [150, 30], [300, 50]]}
+  visibility_min_m:   {strait: [[2000, 0], [500, 30], [100, 50]], canal: [[2000, 0], [500, 45], [100, 75]]}
+
+disaster:
+  alert_level: {Green: 10, Orange: 55, Red: 90}
+  hazard_multiplier: {TC: 1.0, EQ: 0.8, TS: 1.0, VO: 0.7, FL: 0.5, DR: 0.5, WF: 0.2}
+  # Distance decay inside the monitoring radius: multiplier 1 at the point, `edge` at the radius, 0 beyond it.
+  edge_multiplier: 0.3
+
+news:
+  half_life_days: 3
+  lookback_days: 7
+  # A headline is a lead, not a verified event, so news alone cannot drive a factor past these ceilings.
+  ceiling_uncorroborated: 35     # fewer than 3 independent domains
+  ceiling_corroborated: 65       # 3 or more independent domains
+  min_domains: 3
+  saturation: 1.6                # higher = more articles needed to approach the ceiling
+  categories:
+    attack:       {factor: security,   severity: 1.0, terms: [attack, attacked, missile, drone, struck, seized, seizure, hijack, hijacked, mine, mines, explosion, gunfire, boarded, piracy, pirates]}
+    escalation:   {factor: security,   severity: 0.7, terms: [war, military, navy, naval, blockade, exercise, exercises, drills, warship, warships, escalation, retaliation, houthi, houthis, sanctions, ceasefire]}
+    closure:      {factor: operations, severity: 1.0, terms: [closed, closure, shut, suspended, suspends, halted, blocked, reroute, rerouted, rerouting, divert, diverted, avoid, avoiding, stranded]}
+    restriction:  {factor: operations, severity: 0.7, terms: [draft, draught, restriction, restrictions, slots, drought, "water level", limits, congestion, backlog, queue, delays, strike, strikes, walkout]}
+    casualty:     {factor: operations, severity: 0.9, terms: [grounding, grounded, aground, collision, collided, capsized, sank, fire, spill, cyberattack, "cyber attack"]}
+  # Headlines matching these are about something easing or ending; they count at this fraction.
+  easing_terms: [reopens, reopened, resumes, resumed, lifted, eases, easing, refloated, returns, "back to normal"]
+  easing_multiplier: 0.3
+
+notices:
+  # Severity of an official notice, by the type a reader or the parser gave it.
+  severity: {closure: 100, transit_limit: 70, draft_limit: 60, security_advisory: 60, navigation_warning: 30, strike: 55, other: 20}
+  security_types: [security_advisory]
+
+acled:
+  # README method: log(1+events) x type weight x exp(-distance/150) with a 14-day half-life.
+  distance_scale_km: 150
+  half_life_days: 14
+  type_weight: {"Explosions/Remote violence": 1.0, "Battles": 0.9, "Violence against civilians": 0.6, "Strategic developments": 0.4, "Riots": 0.3, "Protests": 0.1}
+  saturation: 12

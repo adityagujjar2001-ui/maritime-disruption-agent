@@ -1,0 +1,14 @@
+# Official notices entered by hand. Copy them from the authority page linked for each chokepoint in
+# chokepoints.yaml. These are the most dependable operational input the app has.
+#
+# notices:
+#   - portname: Panama Canal            # exact portname
+#     source: Panama Canal Authority
+#     title: (title as printed on the notice)
+#     url: https://...
+#     type: draft_limit                 # closure | transit_limit | draft_limit | security_advisory | navigation_warning | strike | other
+#     published_at: 2026-01-31          # the day it became public; it is ignored before this date
+#     effective_from: 2026-02-10
+#     effective_to:                     # leave empty while open-ended
+#     summary: One factual sentence.
+notices: []
